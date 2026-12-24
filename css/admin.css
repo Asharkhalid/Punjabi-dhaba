@@ -1,0 +1,88 @@
+/* Menu Manager only. Loaded after style.css. */
+
+:root { --danger: #a3241b; }
+.admin-main { padding-block: 1.5rem 4rem; display: grid; gap: 2rem; max-width: 960px; }
+.admin h1.logo { font-size: 1.5rem; }
+.admin h2 { font-size: 1.5rem; }
+.live-link { color: var(--cream); font-weight: 700; padding-block: 0.7rem; }
+
+.publish { background: var(--sand); border-radius: 10px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+.publish > div:first-child { display: grid; gap: 0.5rem; }
+.only-here { border-left: 5px solid var(--amber); padding-left: 0.9rem; }
+.publish summary { cursor: pointer; font-weight: 700; padding-block: 0.7rem; }
+.publish details li { padding-block: 0.35rem; border-top: 1px solid var(--line); }
+
+#alerts:empty { display: none; }
+.alert { background: #fff; border: 2px solid var(--danger); border-radius: 10px; padding: 1.25rem; display: grid; gap: 0.75rem; justify-items: start; }
+.alert ul { display: grid; gap: 0.25rem; }
+.alert li button { background: none; border: 0; padding: 0.6rem 0; text-align: left; text-decoration: underline; color: var(--danger); font-weight: 700; }
+.alert .btn { min-height: 48px; }
+.next-steps { background: var(--maroon); color: var(--cream); --focus: var(--amber); border-radius: 10px; padding: 1.5rem; display: grid; gap: 1rem; justify-items: start; }
+.next-steps ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.next-steps .btn { background: var(--amber); color: var(--charcoal); }
+
+.list-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+#menu-list { display: grid; gap: 1.5rem; }
+.cat { border: 2px solid var(--charcoal); border-radius: 10px; background: #fffbf2; }
+.cat-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 1rem; background: var(--sand); border-radius: 8px 8px 0 0; }
+.cat-head p { color: var(--muted); font-size: 1rem; }
+.cat-foot { padding: 1rem; }
+.empty { padding: 1rem 1rem 0; color: var(--muted); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tools button, .tools select { min-height: 48px; min-width: 48px; padding: 0 0.8rem; border: 1px solid var(--muted); border-radius: var(--radius); background: #fff; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.tools button:hover:not(:disabled) { background: var(--sand); }
+.tools button:disabled { opacity: 0.35; cursor: default; }
+.tools .danger, .btn-danger { color: var(--danger); }
+.tools .star[aria-pressed='true'] { background: var(--amber); border-color: var(--charcoal); }
+
+.row { display: grid; gap: 0.75rem; padding: 1rem; border-bottom: 1px solid var(--line); }
+.row.is-soldout .row-photo { filter: grayscale(1); opacity: 0.6; }
+.row-main { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+.row-photo { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius); }
+.row h4 { font-size: 1.125rem; line-height: 1.25; }
+.row .meta { color: var(--muted); font-size: 1rem; }
+
+.more-tools { display: grid; gap: 1.25rem; border-top: 2px solid var(--charcoal); padding-top: 1.5rem; }
+.check { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; }
+.check input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--navy); }
+
+.toast { position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; z-index: 40; width: max-content; max-width: calc(100% - 2rem); background: var(--navy); color: #fff; font-weight: 700; padding: 0.8rem 1.2rem; border-radius: var(--radius); }
+.toast:empty { display: none; }
+
+.form-dialog { width: min(100% - 1rem, 600px); max-height: calc(100dvh - 1rem); border: 0; border-radius: 12px; padding: 1.5rem; background: var(--cream); color: var(--charcoal); }
+.form-dialog::backdrop, .preview-dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+.form-dialog form { display: grid; gap: 1.1rem; }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.field > label:not(.check), legend { display: block; font-weight: 700; margin-bottom: 0.3rem; padding: 0; }
+.field input:not([type='radio'], [type='checkbox']), .field textarea, .field select { width: 100%; min-height: 50px; padding: 0.55rem 0.8rem; border: 2px solid var(--muted); border-radius: var(--radius); background: #fff; }
+.field [aria-invalid='true'] { border-color: var(--danger) !important; }
+.field-pair { display: grid; gap: 1.1rem; }
+.hint { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.35rem; }
+.error { color: var(--danger); font-weight: 700; font-size: 1rem; margin-top: 0.3rem; }
+.error:empty { display: none; }
+.photo-check { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.6rem; }
+.photo-check img { width: 96px; height: 72px; object-fit: cover; border-radius: var(--radius); }
+.dialog-foot { margin-top: 0.75rem; }
+#confirm-text { margin-top: 0.75rem; }
+.btn-delete { background: var(--danger); color: #fff; }
+
+.preview-dialog { width: calc(100% - 1rem); height: calc(100dvh - 1rem); max-width: none; max-height: none; border: 0; border-radius: 12px; padding: 0; background: var(--sand); color: var(--charcoal); }
+.preview-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.preview-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; }
+.preview-head .btn { min-height: 48px; }
+.preview-head [aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.preview-stage { display: grid; justify-content: center; min-width: 0; }
+.preview-stage iframe { width: min(390px, calc(100vw - 1rem)); height: 100%; background: var(--cream); }
+.preview-stage.is-wide { justify-content: stretch; }
+.preview-stage.is-wide iframe { width: 100%; }
+
+@media (min-width: 760px) {
+  .field-pair { grid-template-columns: 1fr 1fr; }
+  .publish { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .publish .btn-row { flex-direction: column-reverse; }
+  .publish details { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}

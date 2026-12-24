@@ -1,0 +1,37 @@
+PHOTO CREDITS
+
+Every picture marked "SAMPLE PHOTO" is a placeholder and does not show Punjabi Dhaba.
+The pictures were cropped, resized and labelled. When you replace a picture, delete its line here.
+
+From the restaurant's own deal posters (rearranged to show what is in each deal):
+- images/menu/deal-four-people.jpg
+- images/menu/deal-white-jalfrezi.jpg
+- images/menu/deal-bbq.jpg
+- images/menu/deal-tikka-fry-karahi.jpg
+- images/menu/deal-kabab-fry-karahi.jpg
+
+From Flickr:
+- images/menu/roti.jpg: "A clay tandoor" by aash j, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), https://www.flickr.com/photos/38188342@N02/4066702782
+
+From Unsplash, under the Unsplash License (https://unsplash.com/license):
+- images/menu/daal-chana.jpg: photo-1516714435131-44d6b64dc6a2
+- images/menu/beef-white-karahi.jpg: photo-1585937421612-70a008356fbe
+- images/menu/desi-murgh-karahi.jpg: photo-1596797038530-2c107229654b
+- images/menu/chicken-white-handi.jpg: photo-1588166524941-3bf61a9c41db
+- images/menu/shahi-daal.jpg: photo-1626132647523-66f5bf380027
+- images/menu/egg-fry.jpg: photo-1525351484163-7529414344d8
+- images/menu/chicken-white-karahi.jpg: photo-1603894584373-5ac82b2ae398
+- images/menu/beef-karahi.jpg: photo-1505253758473-96b7015fcd40
+- images/menu/chicken-jalfrezi.jpg: photo-1628294895950-9805252327bc
+- images/menu/chicken-ginger.jpg: photo-1604908176997-125f25cc6f3d
+- images/menu/chicken-handi.jpg: photo-1565557623262-b51c2513a641
+- images/menu/fried-rice.jpg: photo-1603133872878-684f208fb84b
+- images/menu/daal-mash.jpg: photo-1618449840665-9ed506d73a34
+- images/menu/leg-piece.jpg: photo-1610057099443-fde8c4d50f91
+- images/menu/tikka-boti.jpg: photo-1599487488170-d11ec9c172f0
+- images/menu/chicken-kabab.jpg: photo-1603360946369-dc9bb6258143
+- images/menu/chai.jpg: photo-1648192312898-838f9b322f47
+- images/menu/paratha.jpg: photo-1630409351241-e90e7f5e434d
+- images/menu/omelette.jpg: photo-1510693206972-df098062cb71
+
+Fonts: Overpass and Noto Nastaliq Urdu, SIL Open Font License 1.1 (https://openfontlicense.org).

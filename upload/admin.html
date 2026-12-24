@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Menu Manager | Punjabi Dhaba</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/core.js?v=10" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <a class="skip" href="#main">Skip to the menu list</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <h1 class="logo">Menu <span>Manager</span></h1>
+      <a class="live-link" href="menu.html" target="_blank" rel="noopener">Open live menu</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap admin-main" tabindex="-1">
+    <noscript><p class="load-error">The Menu Manager needs JavaScript. Please turn it on.</p></noscript>
+
+    <section class="publish" aria-labelledby="publish-title">
+      <div>
+        <h2 id="publish-title">Loading the menu…</h2>
+        <p id="publish-text"></p>
+        <p class="only-here">Drafts are saved in this browser only. Customers see nothing until you download <strong>menu.json</strong> and upload it to your hosting.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-line" data-do="preview">Preview</button>
+        <button type="button" class="btn btn-amber" data-do="download">Download menu.json</button>
+      </div>
+      <details id="changes" hidden>
+        <summary></summary>
+        <ul></ul>
+      </details>
+    </section>
+
+    <div id="alerts" role="alert"></div>
+
+    <section class="next-steps" id="next-steps" aria-labelledby="next-title" tabindex="-1" hidden>
+      <h2 id="next-title">menu.json downloaded. Now publish it</h2>
+      <ol>
+        <li>Open your hosting file manager and go to the website’s <strong>data</strong> folder.</li>
+        <li>Upload the new <strong>menu.json</strong> and choose “replace”. The name must be exactly menu.json, not “menu (1).json”.</li>
+        <li>Upload any new photos to the <strong>images/menu</strong> folder.</li>
+        <li>Come back here and check that it worked.</li>
+      </ol>
+      <button type="button" class="btn btn-dark" data-do="check">Check if it is live</button>
+    </section>
+
+    <div class="list-head">
+      <h2>Categories and dishes</h2>
+      <button type="button" class="btn btn-dark" data-do="add-category">Add category</button>
+    </div>
+    <div id="menu-list"><p class="notice">Loading…</p></div>
+
+    <section class="more-tools" aria-labelledby="more-title">
+      <h2 id="more-title">Other tools</h2>
+      <label class="check"><input type="checkbox" id="sample-flag"> <span>This menu still has sample dishes or prices. Shows a “Sample menu” notice to customers. Untick it when your real menu is ready.</span></label>
+      <div class="btn-row">
+        <button type="button" class="btn btn-line" data-do="import">Import a menu.json</button>
+        <button type="button" class="btn btn-line btn-danger" data-do="reset">Reset to published menu</button>
+      </div>
+      <input type="file" id="import-file" accept=".json,application/json" aria-label="Choose a menu.json file" hidden>
+    </section>
+    <p class="toast" id="toast" role="status"></p>
+  </main>
+
+  <dialog id="item-dialog" class="form-dialog" aria-labelledby="item-title">
+    <form novalidate>
+      <h2 id="item-title">Edit dish</h2>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" maxlength="80" autocomplete="off" required aria-describedby="e-name">
+        <p class="error" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="f-description">Description</label>
+        <textarea id="f-description" name="description" rows="3" maxlength="240" required aria-describedby="e-description"></textarea>
+        <p class="error" id="e-description"></p>
+      </div>
+      <div class="field-pair">
+        <div class="field">
+          <label for="f-price">Price in rupees</label>
+          <input id="f-price" name="price" inputmode="decimal" autocomplete="off" required aria-describedby="e-price">
+          <p class="error" id="e-price"></p>
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" name="category"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-image">Photo path</label>
+        <p class="hint" id="h-image">Example: images/menu/chicken-karahi.jpg. Leave it empty if you have no photo.</p>
+        <input id="f-image" name="image" autocomplete="off" spellcheck="false" aria-describedby="h-image e-image s-image">
+        <p class="error" id="e-image"></p>
+        <div class="photo-check"><img id="f-photo" src="images/no-photo.svg" alt="" width="800" height="600"><p id="s-image" role="status"></p></div>
+      </div>
+      <fieldset class="field" aria-describedby="e-diet">
+        <legend>Type</legend>
+        <label class="check"><input type="radio" name="diet" value="veg"> Veg</label>
+        <label class="check"><input type="radio" name="diet" value="non-veg"> Non-veg</label>
+        <p class="error" id="e-diet"></p>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Labels</legend>
+        <label class="check"><input type="checkbox" name="spicy"> Spicy</label>
+        <label class="check"><input type="checkbox" name="kids"> Good for kids</label>
+        <label class="check"><input type="checkbox" name="featured"> Featured on the home page</label>
+        <label class="check"><input type="checkbox" name="soldout"> Sold out</label>
+      </fieldset>
+      <div class="btn-row dialog-foot">
+        <button type="submit" class="btn btn-amber">Save dish</button>
+        <button type="button" class="btn btn-line" data-cancel>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="form-dialog" aria-labelledby="category-title">
+    <form novalidate>
+      <h2 id="category-title">Edit category</h2>
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" maxlength="80" autocomplete="off" required aria-describedby="e-cname">
+        <p class="error" id="e-cname"></p>
+      </div>
+      <div class="field">
+        <label for="c-description">Description (optional)</label>
+        <input id="c-description" name="description" maxlength="240" autocomplete="off">
+      </div>
+      <div class="btn-row dialog-foot">
+        <button type="submit" class="btn btn-amber">Save category</button>
+        <button type="button" class="btn btn-line" data-cancel>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="form-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="btn-row dialog-foot">
+      <button type="button" class="btn btn-line" data-answer="no">Cancel</button>
+      <button type="button" class="btn btn-delete" data-answer="yes"></button>
+    </div>
+  </dialog>
+
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-head">
+      <h2 id="preview-title">Preview of your draft</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-line" data-size="phone" aria-pressed="true">Phone</button>
+        <button type="button" class="btn btn-line" data-size="wide" aria-pressed="false">Wide</button>
+        <button type="button" class="btn btn-dark" data-close>Close</button>
+      </div>
+    </div>
+    <div class="preview-stage"><iframe id="preview-frame" title="Draft menu page"></iframe></div>
+  </dialog>
+</body>
+</html>

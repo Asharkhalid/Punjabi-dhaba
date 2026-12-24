@@ -1,0 +1,374 @@
+{
+  "_note": "Edit this menu with admin.html, then replace this file.",
+  "sample": false,
+  "currency": "PKR",
+  "updated": "2026-12-24",
+  "categories": [
+    {
+      "id": "deals",
+      "name": "Deals",
+      "description": "",
+      "items": [
+        {
+          "id": "deal-four-people",
+          "name": "Deal for 4 People",
+          "description": "Half chicken karahi, 1 Shahi Daal, 2 kababs, 12 roti, 1.5 litre cold drink, raita and salad.",
+          "price": 2000,
+          "image": "images/menu/deal-four-people.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "deal-white-jalfrezi",
+          "name": "White Jalfrezi Deal",
+          "description": "1 White Jalfrezi, 2 seekh kababs, 2 seekhs tikka boti (4 pieces each), 10 roti, 1 litre cold drink, 1 plate salad, 1 plate raita.",
+          "price": 1500,
+          "image": "images/menu/deal-white-jalfrezi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "deal-bbq",
+          "name": "BBQ Deal",
+          "description": "2 leg pieces, 2 seekhs chicken tikka (4 pieces each), 2 seekh kababs, 1 litre cold drink.",
+          "price": 1500,
+          "image": "images/menu/deal-bbq.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "deal-tikka-fry-karahi",
+          "name": "Tikka Fry Karahi Deal",
+          "description": "Fry karahi made with 2 seekhs of tikka (8 pieces).",
+          "price": 500,
+          "image": "images/menu/deal-tikka-fry-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "deal-kabab-fry-karahi",
+          "name": "Kabab Fry Karahi Deal",
+          "description": "Kabab fry karahi with 2 kababs.",
+          "price": 500,
+          "image": "images/menu/deal-kabab-fry-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        }
+      ]
+    },
+    {
+      "id": "karahi",
+      "name": "Karahi",
+      "description": "",
+      "items": [
+        {
+          "id": "chicken-karahi",
+          "name": "Chicken Karahi (1 kg)",
+          "description": "Chicken cooked in a karahi. Price is for 1 kg.",
+          "price": 1600,
+          "image": "images/menu/chicken-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
+        {
+          "id": "chicken-white-karahi",
+          "name": "Chicken White Karahi (1 kg)",
+          "description": "Chicken karahi in a white gravy. Price is for 1 kg.",
+          "price": 1700,
+          "image": "images/menu/chicken-white-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
+        {
+          "id": "beef-karahi",
+          "name": "Beef Karahi",
+          "description": "Beef cooked in a karahi. Served in summer only.",
+          "price": 1700,
+          "image": "images/menu/beef-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "soldout",
+          "featured": false
+        },
+        {
+          "id": "beef-white-karahi",
+          "name": "Beef White Karahi",
+          "description": "Beef karahi in a white gravy. Served in summer only.",
+          "price": 1800,
+          "image": "images/menu/beef-white-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "soldout",
+          "featured": false
+        },
+        {
+          "id": "desi-murgh-karahi",
+          "name": "Desi Murgh Karahi (1 kg)",
+          "description": "Karahi made with desi chicken. Price is for 1 kg. Served in summer only.",
+          "price": 3500,
+          "image": "images/menu/desi-murgh-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "soldout",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "handi-chicken",
+      "name": "Handi & Chicken",
+      "description": "",
+      "items": [
+        {
+          "id": "chicken-handi",
+          "name": "Chicken Handi",
+          "description": "Chicken cooked in a handi.",
+          "price": 1000,
+          "image": "images/menu/chicken-handi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "chicken-white-handi",
+          "name": "Chicken White Handi",
+          "description": "Chicken handi in a white gravy.",
+          "price": 1100,
+          "image": "images/menu/chicken-white-handi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "chicken-jalfrezi",
+          "name": "Chicken Jalfrezi",
+          "description": "Chicken cooked jalfrezi style.",
+          "price": 800,
+          "image": "images/menu/chicken-jalfrezi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "chicken-ginger",
+          "name": "Chicken Ginger",
+          "description": "Chicken cooked with ginger.",
+          "price": 800,
+          "image": "images/menu/chicken-ginger.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "bbq",
+      "name": "BBQ",
+      "description": "",
+      "items": [
+        {
+          "id": "leg-piece",
+          "name": "Leg Piece",
+          "description": "Chicken leg piece.",
+          "price": 350,
+          "image": "images/menu/leg-piece.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
+        {
+          "id": "tikka-boti",
+          "name": "Tikka Boti (1 seekh)",
+          "description": "Tikka boti from the grill. 4 pieces on each seekh.",
+          "price": 160,
+          "image": "images/menu/tikka-boti.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
+        {
+          "id": "chicken-kabab",
+          "name": "Chicken Kabab",
+          "description": "Kabab made with chicken.",
+          "price": 160,
+          "image": "images/menu/chicken-kabab.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "daal-sabzi-rice",
+      "name": "Daal, Sabzi & Rice",
+      "description": "",
+      "items": [
+        {
+          "id": "daal-mash",
+          "name": "Daal Mash",
+          "description": "White lentils.",
+          "price": 200,
+          "image": "images/menu/daal-mash.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "daal-chana",
+          "name": "Daal Chana",
+          "description": "Chana lentils.",
+          "price": 200,
+          "image": "images/menu/daal-chana.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "shahi-daal",
+          "name": "Shahi Daal",
+          "description": "Daal with small pieces of chicken.",
+          "price": 500,
+          "image": "images/menu/shahi-daal.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "sabzi",
+          "name": "Sabzi",
+          "description": "Cooked vegetables.",
+          "price": 200,
+          "image": "images/menu/sabzi.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
+        {
+          "id": "fried-rice",
+          "name": "Fried Rice",
+          "description": "Rice fried with small chicken pieces, egg and vegetables.",
+          "price": 300,
+          "image": "images/menu/fried-rice.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "breakfast-roti-chai",
+      "name": "Breakfast, Roti & Chai",
+      "description": "",
+      "items": [
+        {
+          "id": "paratha",
+          "name": "Plain Paratha",
+          "description": "Plain paratha for breakfast.",
+          "price": 60,
+          "image": "images/menu/paratha.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "omelette",
+          "name": "Omelette",
+          "description": "Egg omelette.",
+          "price": 70,
+          "image": "images/menu/omelette.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "egg-fry",
+          "name": "Egg Fry",
+          "description": "Fried egg.",
+          "price": 60,
+          "image": "images/menu/egg-fry.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "roti",
+          "name": "Roti",
+          "description": "Roti to go with your meal.",
+          "price": 15,
+          "image": "images/menu/roti.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": false
+        },
+        {
+          "id": "chai",
+          "name": "Chai (1 cup)",
+          "description": "A cup of chai.",
+          "price": 60,
+          "image": "images/menu/chai.jpg",
+          "tags": [
+            "veg"
+          ],
+          "status": "available",
+          "featured": false
+        }
+      ]
+    }
+  ]
+}

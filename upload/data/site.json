@@ -1,0 +1,173 @@
+{
+  "_note": "All business details live here. Text in [square brackets] is a placeholder: replace it with the real detail.",
+  "name": "Punjabi Dhaba",
+  "tagline": "Highway hotel and restaurant",
+  "phoneDisplay": "0300 5464257",
+  "phoneInternational": "+923005464257",
+  "phone2Display": "0333 2262108",
+  "phone2International": "+923332262108",
+  "whatsappNumber": "923005464257",
+  "whatsappMessage": "Assalam o alaikum. I have a question about Punjabi Dhaba.",
+  "address": {
+    "street": "Samundri Road",
+    "city": "Phalore",
+    "postcode": "36080",
+    "country": "Pakistan",
+    "countryCode": "PK"
+  },
+  "directions": {
+    "_note": "mapsLink opens from the Get Directions buttons. searchText is the place shown on the Contact page map. VJW8+MW is your Google Plus Code.",
+    "mapsLink": "https://www.google.com/maps/dir/?api=1&destination=VJW8%2BMW%20Phalore%2C%20Pakistan",
+    "searchText": "VJW8+MW Phalore, Pakistan",
+    "exact": true,
+    "googleProfile": "https://share.google/nn45oPxakarmoWWET"
+  },
+  "hours": {
+    "summary": "Open 24/7",
+    "days": "Every day",
+    "time": "24 hours"
+  },
+  "payment": {
+    "summary": "Cash only",
+    "detail": "Please bring cash. Cards are not accepted."
+  },
+  "delivery": {
+    "summary": "Free home delivery within 3 km"
+  },
+  "_photosNote": "Set photosAreSamples to false when every photo is your own.",
+  "photosAreSamples": true,
+  "currency": {
+    "code": "PKR",
+    "symbol": "Rs"
+  },
+  "_facilitiesNote": "status is 'available' (you have it) or 'confirm' (shown as 'Call to confirm'). Delete a facility you do not have. Leave 'missing' empty once the details are in the description.",
+  "facilities": [
+    {
+      "id": "truck-parking",
+      "name": "Truck parking",
+      "icon": "truck",
+      "audience": "drivers",
+      "status": "available",
+      "description": "Pull in and park while you eat.",
+      "missing": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "fuel",
+      "name": "GO petrol pump",
+      "icon": "fuel",
+      "audience": "drivers",
+      "status": "available",
+      "description": "The pump is just across the main road from us.",
+      "missing": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "driver-rooms",
+      "name": "Free stay for drivers",
+      "icon": "bed",
+      "audience": "drivers",
+      "status": "available",
+      "description": "Drivers can stay here and rest, free of charge.",
+      "missing": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "family-room",
+      "name": "Family hall",
+      "icon": "family",
+      "audience": "families",
+      "status": "available",
+      "description": "A hall where your family can sit down and eat together. It is for dining only.",
+      "missing": "",
+      "image": "images/site/family-hall.jpg",
+      "alt": "White and yellow family hall with its name painted in Urdu"
+    },
+    {
+      "id": "play-area",
+      "name": "Family park",
+      "icon": "play",
+      "audience": "families",
+      "status": "available",
+      "description": "A green lawn with a swing, benches and shady trees.",
+      "missing": "",
+      "image": "images/site/park.jpg",
+      "alt": "Lawn with a swing and a red bench under tall trees"
+    },
+    {
+      "id": "outdoor-seating",
+      "name": "Outside seating",
+      "icon": "food",
+      "audience": "families",
+      "status": "available",
+      "description": "Eat in the open air on charpais and chairs.",
+      "missing": "",
+      "image": "images/site/seating.jpg",
+      "alt": "Rope charpais and chairs around a table outside"
+    },
+    {
+      "id": "washroom",
+      "name": "Washroom & shower",
+      "icon": "washroom",
+      "audience": "everyone",
+      "status": "available",
+      "description": "A washroom is available, and drivers can take a shower.",
+      "missing": "",
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "gallery": [
+    {
+      "image": "images/site/front.jpg",
+      "caption": "Punjabi Dhaba from the road"
+    },
+    {
+      "image": "images/site/hero.jpg",
+      "caption": "Charpais outside the family hall"
+    },
+    {
+      "image": "images/menu/chicken-karahi.jpg",
+      "caption": "Chicken karahi"
+    },
+    {
+      "image": "images/site/park.jpg",
+      "caption": "Family park"
+    },
+    {
+      "image": "images/site/family-hall.jpg",
+      "caption": "Family hall"
+    },
+    {
+      "image": "images/menu/sabzi.jpg",
+      "caption": "Fresh sabzi"
+    },
+    {
+      "image": "images/site/garden-flowers.jpg",
+      "caption": "Flowers by the park"
+    },
+    {
+      "image": "images/site/seating.jpg",
+      "caption": "Outside seating"
+    },
+    {
+      "image": "images/site/sunflowers.jpg",
+      "caption": "Sunflowers in the evening"
+    },
+    {
+      "image": "images/site/park-benches.jpg",
+      "caption": "Swing and benches"
+    },
+    {
+      "image": "images/site/garden.jpg",
+      "caption": "Way into the garden"
+    },
+    {
+      "image": "images/site/desi-chickens.jpg",
+      "caption": "Desi chickens in the shade"
+    }
+  ]
+}
