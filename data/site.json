@@ -126,12 +126,40 @@
       "caption": "Punjabi Dhaba from the road"
     },
     {
+      "image": "images/site/owner.jpg",
+      "caption": "The owner at Punjabi Dhaba"
+    },
+    {
       "image": "images/site/hero.jpg",
       "caption": "Charpais outside the family hall"
     },
     {
       "image": "images/menu/chicken-karahi.jpg",
       "caption": "Chicken karahi"
+    },
+    {
+      "image": "images/menu/shahi-daal.jpg",
+      "caption": "Shahi daal"
+    },
+    {
+      "image": "images/site/bbq.jpg",
+      "caption": "BBQ on hot plates"
+    },
+    {
+      "image": "images/site/two-plates.jpg",
+      "caption": "Chicken in gravy and shahi daal"
+    },
+    {
+      "image": "images/menu/tikka-boti.jpg",
+      "caption": "Tikka boti on the coals"
+    },
+    {
+      "image": "images/site/kabab-grill.jpg",
+      "caption": "Seekh kababs on the coals"
+    },
+    {
+      "image": "images/site/leg-piece-grill.jpg",
+      "caption": "Leg pieces on the grill"
     },
     {
       "image": "images/site/park.jpg",
@@ -142,12 +170,48 @@
       "caption": "Family hall"
     },
     {
+      "image": "images/menu/chicken-jalfrezi.jpg",
+      "caption": "Chicken jalfrezi"
+    },
+    {
+      "image": "images/menu/leg-piece.jpg",
+      "caption": "Leg piece"
+    },
+    {
+      "image": "images/menu/daal-mash.jpg",
+      "caption": "Daal mash"
+    },
+    {
+      "image": "images/menu/fried-rice.jpg",
+      "caption": "Fried rice, packed to take away"
+    },
+    {
       "image": "images/menu/sabzi.jpg",
       "caption": "Fresh sabzi"
     },
     {
       "image": "images/site/garden-flowers.jpg",
       "caption": "Flowers by the park"
+    },
+    {
+      "image": "images/menu/desi-murgh-karahi.jpg",
+      "caption": "Desi murgh karahi"
+    },
+    {
+      "image": "images/menu/chicken-kabab.jpg",
+      "caption": "Seekh kababs, packed to take away"
+    },
+    {
+      "image": "images/site/leg-piece-grilled.jpg",
+      "caption": "Grilled leg piece"
+    },
+    {
+      "image": "images/site/salad.jpg",
+      "caption": "Fresh salad"
+    },
+    {
+      "image": "images/site/raita.jpg",
+      "caption": "Raita"
     },
     {
       "image": "images/site/seating.jpg",
@@ -160,6 +224,14 @@
     {
       "image": "images/site/park-benches.jpg",
       "caption": "Swing and benches"
+    },
+    {
+      "image": "images/site/tikka-boti-box.jpg",
+      "caption": "Tikka boti, packed to take away"
+    },
+    {
+      "image": "images/site/leg-piece-box.jpg",
+      "caption": "Leg piece, packed to take away"
     },
     {
       "image": "images/site/garden.jpg",

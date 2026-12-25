@@ -2,7 +2,7 @@
   "_note": "Edit this menu with admin.html, then replace this file.",
   "sample": false,
   "currency": "PKR",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "categories": [
     {
       "id": "deals",
@@ -12,7 +12,7 @@
         {
           "id": "deal-four-people",
           "name": "Deal for 4 People",
-          "description": "Half chicken karahi, 1 Shahi Daal, 2 kababs, 12 roti, 1.5 litre cold drink, raita and salad.",
+          "description": "Half chicken karahi, 1 Shahi Daal, 2 seekh kababs, 12 roti, 1.5 litre cold drink, raita and salad.",
           "price": 2000,
           "image": "images/menu/deal-four-people.jpg",
           "tags": [
@@ -59,15 +59,15 @@
         },
         {
           "id": "deal-kabab-fry-karahi",
-          "name": "Kabab Fry Karahi Deal",
-          "description": "Kabab fry karahi with 2 kababs.",
+          "name": "Seekh Kabab Fry Karahi Deal",
+          "description": "Seekh kabab fry karahi with 2 seekh kababs.",
           "price": 500,
           "image": "images/menu/deal-kabab-fry-karahi.jpg",
           "tags": [
             "non-veg"
           ],
           "status": "available",
-          "featured": true
+          "featured": false
         }
       ]
     },
@@ -76,6 +76,18 @@
       "name": "Karahi",
       "description": "",
       "items": [
+        {
+          "id": "kabab-karahi",
+          "name": "Seekh Kabab Karahi (2 seekhs)",
+          "description": "Karahi made with 2 seekh kababs.",
+          "price": 500,
+          "image": "images/menu/deal-kabab-fry-karahi.jpg",
+          "tags": [
+            "non-veg"
+          ],
+          "status": "available",
+          "featured": true
+        },
         {
           "id": "chicken-karahi",
           "name": "Chicken Karahi (1 kg)",
@@ -224,8 +236,8 @@
         },
         {
           "id": "chicken-kabab",
-          "name": "Chicken Kabab",
-          "description": "Kabab made with chicken.",
+          "name": "Seekh Kabab",
+          "description": "Chicken seekh kabab from the grill.",
           "price": 160,
           "image": "images/menu/chicken-kabab.jpg",
           "tags": [
@@ -275,7 +287,7 @@
             "non-veg"
           ],
           "status": "available",
-          "featured": false
+          "featured": true
         },
         {
           "id": "sabzi",
@@ -287,7 +299,7 @@
             "veg"
           ],
           "status": "available",
-          "featured": true
+          "featured": false
         },
         {
           "id": "fried-rice",

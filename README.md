@@ -136,4 +136,5 @@ The page also asks search engines not to list it, and no public page links to it
 | `make-upload.bat` | Double-click to prepare the `upload` folder |
 | `upload/` | A copy made for uploading. Do not edit it, because it is replaced each time |
 | `my-photos/` | Your original photos. Keep them on your computer |
-| `css/`, `js/`, `fonts/` | Design, behaviour and lettering |
+| `css/`, `js/`, `fonts/` | Design, behaviour and lettering. The moving drawings are in `css/motion.css` and `js/motion.js`. The home page dishes that fall onto a plate while scrolling use the pictures in `images/show/` (`vessel-…` is the empty plate, `food-…` is what falls into it). "Live from our grill" uses the pictures in `images/grill/`. The deals on the home page put themselves together from the pieces in `images/deals/`; a deal that gets a new photo in the Menu Manager shows that photo instead. All names and prices come from `data/menu.json` |
+| The Inventstarts card | The small button at the bottom right and the last footer line open it. Its text, WhatsApp number and links are at the end of each public page, under `id="maker"`. Change all five pages together |

@@ -1,0 +1,566 @@
+/* Punjabi Dhaba: 2D scenes and movement. The website works without this file.
+   Scenes move only while they are on screen (.on) and only if the visitor has not stopped them (html.still). */
+
+/* Urdu beside the English headings */
+.ur { display: inline-block; margin-inline-start: 0.5em; font: 700 0.72em/2 'Dhaba Urdu', serif; letter-spacing: 0; color: #a3202b; white-space: nowrap; }
+.park .ur, .location .ur, .page-head .ur { color: var(--amber); }
+h1 .ur { font-size: 0.62em; }
+.urdu-art { font-family: 'Dhaba Urdu', serif; font-weight: 700; }
+
+/* ---------- Scene frame ---------- */
+.scene { position: relative; overflow: hidden; contain: layout paint; }
+.stage { position: absolute; bottom: 0; left: 50%; height: var(--h); width: calc(var(--h) * var(--ratio)); margin-left: calc(var(--h) * var(--ratio) / -2); }
+.stage > * { position: absolute; }
+.stage .fill { inset: 0; width: 100%; height: 100%; }
+.scene *, .mini-road * { animation-play-state: paused !important; }
+.scene.on *, .mini-road.on * { animation-play-state: running !important; }
+html.still .scene *, html.still .mini-road * { animation-play-state: paused !important; }
+.wheel, .jhalar, .sway, .kite, .swing, .sip, .stir, .steam path, .flame, .roti, .toss, .turn, .kettle { transform-box: fill-box; }
+
+/* ---------- Road scene ---------- */
+.road { --h: max(clamp(230px, 25vw, 350px), 15vw); --ratio: 6.6667; height: var(--h); background: linear-gradient(#58b7e6, #bfe8f2 62%, #ffe9b8 80%); border-top: 3px solid var(--amber); }
+.night-sky { inset: 0; background: linear-gradient(#0a1440, #24307c 60%, #6d3f7c 82%); opacity: 0; animation: night 44s linear infinite; }
+.sun, .moon { left: 43.6%; top: 8%; width: calc(var(--h) * 0.13); aspect-ratio: 1; border-radius: 50%; }
+.sun { background: #ffd84d; box-shadow: 0 0 0 calc(var(--h) * 0.02) rgb(255 216 77 / 0.35); animation: sun 44s linear infinite; }
+.moon { box-shadow: inset calc(var(--h) * -0.035) calc(var(--h) * 0.012) 0 #fff4cf; opacity: 0; animation: moon 44s linear infinite; }
+.tint { inset: 0; background: #0c1346; opacity: 0; animation: tint 44s linear infinite; pointer-events: none; }
+.night-glow { opacity: 0; animation: night 44s linear infinite; }
+@keyframes night { 0%, 40% { opacity: 0; } 50%, 88% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes tint { 0%, 40% { opacity: 0; } 50%, 88% { opacity: 0.5; } 98%, 100% { opacity: 0; } }
+@keyframes sun { 0%, 34% { transform: none; opacity: 1; } 46% { transform: translateY(420%); opacity: 1; } 47%, 90% { transform: translateY(420%); opacity: 0; } 91% { opacity: 1; transform: translateY(420%); } 100% { transform: none; opacity: 1; } }
+@keyframes moon { 0%, 45% { transform: translateY(120%); opacity: 0; } 54%, 86% { transform: none; opacity: 1; } 94%, 100% { transform: translateY(-60%); opacity: 0; } }
+
+/* The truck drives in, stops at the dhaba, then goes on. Wheels turn by the distance covered. */
+.truck { left: 30.4%; bottom: 13.5%; width: 16.2%; will-change: transform; animation: truck 22s infinite; }
+.truck svg { display: block; width: 100%; overflow: visible; will-change: transform; animation: rumble 0.5s ease-in-out infinite; }
+.truck .wheel { transform-origin: center; animation: truck-wheel 22s infinite; }
+.jhalar { transform-origin: top; animation: swing-chain 1.4s ease-in-out infinite; }
+.beam { opacity: 0; animation: beam 44s linear infinite; }
+@keyframes truck {
+  0% { transform: translateX(-262%); animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1); }
+  28%, 56% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.6); }
+  82%, 100% { transform: translateX(400%); }
+}
+@keyframes truck-wheel {
+  0% { transform: rotate(-2100deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1); }
+  28%, 56% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.6); }
+  82%, 100% { transform: rotate(3300deg); }
+}
+@keyframes rumble { 50% { transform: translateY(-1.2px); } }
+@keyframes swing-chain { 0%, 100% { transform: skewX(-9deg); } 50% { transform: skewX(9deg); } }
+@keyframes beam { 0%, 42% { opacity: 0; } 50%, 87% { opacity: 0.3; } 94%, 100% { opacity: 0; } }
+
+/* On our side of the road traffic goes the other way */
+.rickshaw { left: 101%; bottom: 1.5%; width: 7.2%; will-change: transform; animation: rickshaw 27s linear 9s infinite; }
+.rickshaw .wheel { transform-origin: center; animation: spin-back 0.7s linear infinite; }
+@keyframes rickshaw { 0% { transform: none; } 42%, 100% { transform: translateX(-1540%); } }
+@keyframes spin-back { to { transform: rotate(-360deg); } }
+
+.sway { transform-origin: bottom; animation: sway 4.5s ease-in-out infinite; }
+.sway.slow { animation-duration: 6s; }
+.kite { transform-origin: bottom right; animation: kite 7s ease-in-out infinite; }
+.live .birds { transform-box: view-box; animation: birds 30s linear infinite; }
+.swing { transform-origin: top; animation: swing 2.8s ease-in-out infinite; }
+.sip { transform-origin: 0 40%; animation: sip 6s ease-in-out infinite; }
+.stir { transform-origin: right bottom; animation: stir 1.3s ease-in-out infinite; }
+.steam path { opacity: 0; animation: steam 2.6s ease-out infinite; }
+.steam path:nth-child(2) { animation-delay: -0.9s; }
+.steam path:nth-child(3) { animation-delay: -1.7s; }
+.flame { transform-origin: bottom; animation: flame 0.55s ease-in-out infinite alternate; }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.lamp:nth-of-type(odd) { animation: twinkle 1.6s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes kite { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg) translateY(-6px); } }
+@keyframes birds { from { transform: translate(700px, 46px); } to { transform: translate(1900px, 12px); } }
+@keyframes swing { 0%, 100% { transform: rotate(-17deg); } 50% { transform: rotate(17deg); } }
+@keyframes sip { 0%, 45%, 100% { transform: none; } 60%, 80% { transform: rotate(-34deg) translate(-5px, -9px); } }
+@keyframes stir { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg) translateX(7px); } }
+@keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.85; } 100% { transform: translateY(-26px); opacity: 0; } }
+@keyframes flame { from { transform: scale(0.92, 0.82); } to { transform: scale(1.06, 1.12); } }
+@keyframes twinkle { 50% { opacity: 0.3; } }
+
+/* Start and stop button */
+.motion-toggle { position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: rgb(67 10 16 / 0.85); color: #fff; border: 2px solid var(--amber); border-radius: 50%; }
+.motion-toggle .icon { width: 1.25rem; height: 1.25rem; }
+
+/* Phones with little memory keep the main movement and skip the small touches */
+html.lite :is(.sway, .kite, .birds, .twinkle, .lamp, .jhalar, .coals, .truck svg) { animation: none; }
+html.lite .steam path:nth-child(n + 2) { display: none; }
+
+/* ---------- Kitchen scene ---------- */
+.kitchen { --h: clamp(150px, 18vw, 210px); --ratio: 6.5; height: var(--h); margin-bottom: 1.5rem; border-radius: 28px 8px 28px 8px; border: 3px solid var(--amber); background: radial-gradient(60% 120% at 50% 60%, #a3303a, #5c0f16 75%); }
+.roti { animation: roti 3.4s ease-in-out infinite; }
+.toss { animation: toss 2.2s cubic-bezier(0.3, 0, 0.6, 1) infinite; }
+.turn { animation: turn 2.6s ease-in-out var(--o) infinite; }
+.coals { animation: twinkle 1.3s ease-in-out infinite; }
+.kettle { transform-origin: 10% 60%; animation: kettle 5s ease-in-out infinite; }
+.pour { stroke-dasharray: 84; animation: pour 5s ease-in-out infinite; }
+@keyframes roti { 0%, 12%, 100% { transform: translateY(24px) scaleX(0.9); opacity: 0; } 30%, 75% { transform: none; opacity: 1; } 52% { transform: translateY(-7px) rotate(8deg); } }
+@keyframes toss { 0%, 30%, 100% { transform: none; } 58% { transform: translateY(-40px) rotate(28deg); } 82% { transform: none; } }
+@keyframes turn { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+@keyframes kettle { 0%, 12%, 88%, 100% { transform: rotate(7deg); } 28%, 72% { transform: none; } }
+@keyframes pour { 0%, 24% { stroke-dashoffset: 84; } 36%, 68% { stroke-dashoffset: 0; } 78%, 100% { stroke-dashoffset: -84; } }
+
+/* ---------- Family park scene ---------- */
+.parkland { display: none; --ratio: 2.4; height: var(--h); border: 3px solid var(--amber); border-radius: 28px 8px 28px 8px; background: linear-gradient(#58b7e6, #d3f0f5 75%); }
+
+/* ---------- Phones first: most visitors see this ---------- */
+
+/* The road closes the top section on wide screens. On an upright phone it comes straight after the Urdu sign. */
+.hero { display: flex; flex-direction: column; }
+.hero > .road { order: 3; }
+@media (max-width: 799px) and (orientation: portrait) {
+  .hero > .road { order: 0; --h: clamp(190px, 52vw, 260px); border-bottom: 3px solid var(--amber); }
+  .hero-row { padding-top: 1.25rem; }
+}
+@media (max-width: 799px) {
+  .parkland { display: block; grid-column: 1 / -1; --h: calc((100vw - 2rem) / 2.4); }
+}
+/* The whole kitchen, moved closer together, in one phone width */
+@media (max-width: 639px) {
+  .kitchen { --h: calc((100vw - 2rem - 6px) * 0.325); }
+  .kitchen .stage { translate: calc(var(--h) * -0.415) 0; }
+  .k-tandoor { transform: translateX(30px); }
+  .k-grill { transform: translateX(-16px); }
+  .k-chai { transform: translateX(-43px); }
+}
+
+/* ---------- Dishes that arrive as the visitor scrolls (home) ----------
+   Without movement this is a plain list of dishes. With movement the stage stays in place while the page
+   scrolls. Each dish has one step of that scroll: an empty plate slides in while the last one leaves, the food falls
+   into it, it rests, and goes. The fall runs in its own time once js/motion.js adds the class "served".
+   New browsers do this themselves (view timeline). For older ones js/motion.js sets --in and --out.
+   If you change the steps here (0.7 and so on), change them in js/motion.js too. */
+.show { position: relative; background: #2b0508; color: #fff; --focus: var(--amber); }
+.show .ur, .show-ur, .show-price { color: var(--amber); }
+.show h2 { text-align: center; }
+.show-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; justify-items: center; padding: 2.5rem 1rem; }
+.show-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem 1rem; width: 100%; max-width: 72rem; }
+.show-dish { text-align: center; }
+.show-plate { position: relative; }
+.show-plate img { display: block; width: 100%; height: auto; }
+.show-set { position: relative; }
+.show-plate .show-food { position: absolute; inset: 0; }
+.show-ur { font-size: 1.25rem; line-height: 2.1; }
+.show-name { font-size: 1.25rem; }
+.show-price { margin-top: 0.35rem; font-size: 1.25rem; font-weight: 900; }
+.show-note { margin-top: 0.4rem; font-size: 0.75rem; line-height: 1; }
+.show-badge { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); padding: 0.35rem 0.8rem 0.2rem; background: var(--amber); color: var(--charcoal); border-radius: 99px; font-size: 0.875rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.show-actions { display: flex; justify-content: center; gap: 0.5rem; }
+.show-actions .btn { padding-inline: 0.75rem; font-size: 1rem; white-space: nowrap; }
+.show-ring, .show-steam, .show-about, .show-cast, .show-pour, .show-bits, .show-again { display: none; }
+
+/* A colour for each dish that lets the food stand out */
+.show-dish { --dish: #8a1820; --deep: #2b0508; }
+.show-dish:nth-child(2) { --dish: #233a9e; --deep: #0a1238; }
+.show-dish:nth-child(3) { --dish: #1f6b45; --deep: #06210f; }
+.show-dish:nth-child(4) { --dish: #5a2a7e; --deep: #180a28; }
+.show-dish:nth-child(5) { --dish: #125a6b; --deep: #041d26; }
+.show-dish:nth-child(6) { --dish: #7b2436; --deep: #26060f; }
+.show-dish:nth-child(7) { --dish: #2b3f97; --deep: #0a1238; }
+.show-dish:nth-child(8) { --dish: #7a4420; --deep: #221004; }
+
+/* The stage. On a phone, from the top: heading, dish, words, buttons, then room for the floating items. */
+html:not(.still) .show { height: calc(100vh + var(--n, 7) * 80vh); height: calc(100svh + var(--n, 7) * 80svh); view-timeline: --show block; view-timeline-inset: 0px; }
+html:not(.still) .show-stage {
+  --bar-space: calc(var(--bar) + env(safe-area-inset-bottom)); --tall: 100vh; --words: 8.5rem;
+  --size: min(80vw, var(--tall) - var(--bar-space) - 12.75rem - var(--words));
+  --top: calc((var(--tall) - var(--bar-space) - 3.25rem - var(--words) - var(--size)) / 2);
+  --mid-x: 50%; --mid-y: calc(var(--top) + var(--size) / 2);
+  --from: calc(50vw + var(--size) * 0.55); --away: var(--from); /* just off the screen */
+  --fall: calc(var(--top) + var(--size)); /* the food starts above the screen */
+  position: sticky; top: 0; display: block; height: 100vh; height: 100svh; padding: 0; overflow: hidden;
+}
+@supports (height: 100svh) { html:not(.still) .show-stage { --tall: 100svh; } }
+html:not(.still) .show-stage h2 { position: absolute; inset: 1rem 1rem auto; z-index: 4; }
+html:not(.still) .show-list { position: absolute; inset: 0; max-width: none; display: block; }
+html:not(.still) .show-dish { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: var(--top) 1rem 0; }
+html:not(.still) .show-dish::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mid-x) var(--mid-y), var(--dish), var(--deep) calc(var(--size) * 1.25)); }
+html:not(.still) .show-plate { width: var(--size); flex: none; z-index: 2; }
+/* The shadow does not turn with the dish */
+html:not(.still) .show-plate::before { content: ''; position: absolute; inset: 0; transform: translateY(5%); background: radial-gradient(closest-side, rgb(0 0 0 / 0.6) 82%, transparent); }
+html:not(.still) .show-pot .show-plate::before { inset: 66% 4% 6%; transform: none; background: radial-gradient(closest-side, rgb(0 0 0 / 0.6) 40%, transparent); }
+html:not(.still) .show-text { position: relative; z-index: 2; display: grid; justify-items: center; }
+html:not(.still) .show-ur { margin-bottom: 0.3rem; font-size: 2rem; line-height: 1.85; }
+html:not(.still) .show-name { font-size: clamp(1.25rem, 6vw, 2rem); }
+@media (max-width: 799px) and (orientation: portrait) { html:not(.still) [data-dish='kabab-karahi'] .show-name { font-size: clamp(1rem, 4.9vw, 2rem); } } /* a long name, kept on one line */
+html:not(.still) .show-price { margin-top: 0.25rem; font-size: clamp(1.5rem, 6.5vw, 2rem); line-height: 1.1; }
+html:not(.still) .show-note { position: absolute; inset: auto 0 calc(var(--bar-space) + 3.75rem); z-index: 3; margin: 0; text-align: center; }
+html:not(.still) .show .show-actions { position: absolute; inset: auto 1rem calc(var(--bar-space) + 4.75rem); z-index: 4; }
+.show-ring { position: absolute; z-index: 1; left: var(--mid-x); top: var(--mid-y); width: calc(var(--size) * 1.2); margin: calc(var(--size) * -0.6) 0 0 calc(var(--size) * -0.6); opacity: 0.35; }
+html:not(.still) :is(.show-ring, .show-steam) { display: block; }
+
+/* Tap the plate and the food falls again */
+html:not(.still) .show-again { position: absolute; z-index: 3; left: var(--mid-x); top: var(--mid-y); display: block; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.show-again svg { position: absolute; right: 3%; top: 3%; width: 2.25rem; height: 2.25rem; padding: 0.5rem; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 50%; background: rgb(20 8 12 / 0.72); }
+.show-again:active svg { transform: rotate(-60deg); }
+
+/* Steam: soft puffs above whichever dish is resting */
+.show-steam { position: absolute; z-index: 3; left: var(--mid-x); top: var(--mid-y); width: calc(var(--size) * 0.6); height: calc(var(--size) * 0.5); margin: calc(var(--size) * -0.48) 0 0 calc(var(--size) * -0.3); pointer-events: none; }
+.show-steam i { position: absolute; left: 6%; bottom: 0; width: 42%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.12) 55%, transparent); opacity: 0; animation: puff 4.2s linear infinite; }
+.show-steam i:nth-child(2) { left: 32%; animation-delay: -1.4s; }
+.show-steam i:nth-child(3) { left: 54%; animation-delay: -2.8s; }
+.show:not(.on) .show-steam i { animation-play-state: paused; }
+@keyframes puff { 0% { transform: translateY(20%) scale(0.5, 0.6); opacity: 0; } 35% { opacity: 0.9; } 100% { transform: translate(6%, -75%) scale(1.15, 1.3); opacity: 0; } }
+
+/* Movement: one animation brings a part in, a second takes it out */
+html:not(.still) .show-dish {
+  --a: calc((var(--i) - 0.3) / var(--n) * 100%); --b: calc((var(--i) + 0.16) / var(--n) * 100%);
+  --c: calc((var(--i) + 0.7) / var(--n) * 100%); --d: calc((var(--i) + 1.16) / var(--n) * 100%);
+  --text-a: calc((var(--i) - 0.08) / var(--n) * 100%); --text-b: calc((var(--i) + 0.1) / var(--n) * 100%);
+  --text-c: calc((var(--i) + 0.7) / var(--n) * 100%); --text-d: calc((var(--i) + 0.86) / var(--n) * 100%);
+}
+html:not(.still) .show-dish::before,
+html:not(.still) .show-dish :is(.show-plate, .show-vessel, .show-text, .show-note),
+html:not(.still) :is(.show-ring, .show-steam) { animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both, forwards; animation-timeline: --show; }
+html:not(.still) .show-dish::before { animation-name: show-in; animation-range: contain var(--a) contain var(--b); }
+html:not(.still) .show-dish :is(.show-plate, .show-vessel) { animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); animation-range: contain var(--a) contain var(--b), contain var(--c) contain var(--d); }
+html:not(.still) .show-dish .show-plate { animation-name: plate-in, plate-out; }
+html:not(.still) .show-dish .show-vessel { animation-name: roll-in; }
+html:not(.still) .show-dish :is(.show-text, .show-note) { animation-name: text-in, text-out; animation-range: contain var(--text-a) contain var(--text-b), contain var(--text-c) contain var(--text-d); }
+/* The first dish arrives while the section is still coming up; the last one stays */
+html:not(.still) .show-dish:first-child::before { animation-name: none; }
+html:not(.still) .show-dish:first-child { --a: 0%; }
+html:not(.still) .show-dish:first-child :is(.show-plate, .show-vessel) { animation-range: entry 35% contain 0%, contain var(--c) contain var(--d); }
+html:not(.still) .show-dish:first-child :is(.show-text, .show-note) { animation-range: entry 70% contain 0%, contain var(--text-c) contain var(--text-d); }
+html:not(.still) .show-dish:last-child .show-plate { animation-name: plate-in; }
+html:not(.still) .show-dish:last-child :is(.show-text, .show-note) { animation-name: text-in; }
+html:not(.still) .show-stage .show-ring { animation-name: show-ring; animation-range: entry 0% exit 100%; }
+html:not(.still) .show-stage .show-steam { animation-name: show-steam; animation-iteration-count: var(--n); animation-range: contain 0% contain 100%; }
+/* The empty plate turns a little as it slides; pots seen from the side do not */
+.show-pot { --roll: 0deg; }
+@keyframes show-in { from { opacity: 0; } }
+@keyframes plate-in { from { transform: translateX(var(--from)) scale(0.72); } }
+@keyframes plate-out { from { transform: none; } to { transform: translateX(calc(var(--away) * -1)) scale(0.72); } }
+@keyframes roll-in { from { transform: rotate(var(--roll, 70deg)); } }
+@keyframes text-in { from { transform: translateY(28px); opacity: 0; } }
+@keyframes text-out { from { transform: none; opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
+@keyframes show-ring { to { transform: rotate(240deg); } }
+@keyframes show-steam { 0%, 20% { opacity: 0; } 34%, 66% { opacity: 1; } 76%, 100% { opacity: 0; } }
+
+/* The food falls (speeding up like anything that falls), lands, spreads and settles. The plate gives a little. */
+html:not(.still) .show-dish:not(.served) .show-food { visibility: hidden; }
+/* Three soft lumps cut from one picture, over a layer that spreads out from the middle as they land */
+html:not(.still) .show-clump { -webkit-mask-image: var(--lump); mask-image: var(--lump); transform-origin: var(--at); }
+.show-clump:nth-of-type(3) { --lump: radial-gradient(17% 15% at 33% 42%, #000 86%, transparent), radial-gradient(15% 17% at 27% 56%, #000 86%, transparent), radial-gradient(14% 12% at 41% 61%, #000 86%, transparent); --at: 34% 52%; --tilt: -12deg; --side-x: -4%; --late: 0s; }
+.show-clump:nth-of-type(4) { --lump: radial-gradient(16% 16% at 66% 39%, #000 86%, transparent), radial-gradient(17% 14% at 71% 53%, #000 86%, transparent), radial-gradient(13% 14% at 60% 62%, #000 86%, transparent); --at: 66% 50%; --tilt: 12deg; --side-x: 5%; --late: 0.07s; }
+.show-clump:nth-of-type(5) { --lump: radial-gradient(15% 13% at 46% 30%, #000 86%, transparent), radial-gradient(17% 15% at 54% 45%, #000 86%, transparent), radial-gradient(12% 12% at 44% 52%, #000 86%, transparent); --at: 50% 42%; --tilt: 22deg; --side-x: 1%; --late: 0.17s; }
+.show-pot .show-clump:nth-of-type(3) { --lump: radial-gradient(15% 8% at 34% 43%, #000 86%, transparent), radial-gradient(14% 7% at 27% 47%, #000 86%, transparent), radial-gradient(12% 6% at 42% 50%, #000 86%, transparent); }
+.show-pot .show-clump:nth-of-type(4) { --lump: radial-gradient(15% 7% at 64% 41%, #000 86%, transparent), radial-gradient(14% 7% at 71% 46%, #000 86%, transparent), radial-gradient(12% 6% at 58% 51%, #000 86%, transparent); }
+.show-pot .show-clump:nth-of-type(5) { --lump: radial-gradient(13% 5% at 45% 37%, #000 86%, transparent), radial-gradient(16% 7% at 54% 43%, #000 86%, transparent), radial-gradient(11% 5% at 44% 47%, #000 86%, transparent); }
+.show-pot .show-food { --at: 50% 43%; }
+.show-spread { transform-origin: var(--at, 50% 50%); }
+.served .show-spread { animation: spread 0.42s 0.5s both; }
+@keyframes spread { 0% { transform: scale(0.35); opacity: 0; animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1); } 15% { opacity: 1; } 65% { transform: scale(1.02); } 100% { transform: none; } }
+.served .show-clump { animation: food-fall 1.15s var(--late, 0s) both; }
+.served .show-piece { transform-origin: 50% 48%; animation: piece-fall 1s 0.42s both; }
+.served .show-piece:last-of-type { --tilt: -40deg; animation-delay: 0.6s; }
+.served .show-one { animation: bread-fall 1.2s both; }
+html:not(.still) .show-cast { display: block; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.26) 60%, transparent); opacity: 0; }
+html:not(.still) .show-pot .show-cast { inset: 33% 14% 40%; }
+.served .show-cast { animation: cast 0.62s both; }
+.served .show-set { animation: thud 0.5s 0.5s both; }
+@keyframes food-fall {
+  0% { transform: translate(var(--side-x), calc(var(--fall) * -1)) rotate(var(--tilt)) scale(0.66, 0.78); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  44% { transform: rotate(calc(var(--tilt) * 0.25)) scale(0.8, 0.94); animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }
+  57% { transform: scale(1.035, 0.95); animation-timing-function: ease-in-out; }
+  74% { transform: scale(0.99, 1.012); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes piece-fall {
+  0% { transform: translateY(calc(var(--fall) * -1)) rotate(var(--tilt, 50deg)); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  48% { transform: translateY(1.2%) scale(1.03, 0.95); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  63% { transform: translateY(-2.4%) rotate(4deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  78% { transform: translateY(0.8%); animation-timing-function: ease-out; }
+  100% { transform: none; }
+}
+@keyframes bread-fall {
+  0% { transform: translateY(calc(var(--fall) * -1)) rotate(-75deg) scale(1.16, 0.98); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  43% { transform: rotate(-9deg) scale(1.02, 0.98); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  57% { transform: translateY(-3.5%) rotate(-3deg) scale(1.03); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  71% { transform: rotate(0deg) scale(0.995); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  80% { transform: translateY(-0.7%) scale(1.005); }
+  100% { transform: none; }
+}
+@keyframes cast { 0% { transform: scale(1.35); opacity: 0; } 80% { transform: scale(0.95); opacity: 0.9; } 100% { transform: none; opacity: 0; } }
+@keyframes thud { 0% { transform: none; } 22% { transform: translateY(1.8%) scale(0.988); } 55% { transform: translateY(-0.5%); } 100% { transform: none; } }
+
+/* Chai is poured: a stream from above while the cup fills */
+[data-dish='chai'].served .show-one { animation: fill-cup 1.25s 0.3s linear both; }
+[data-dish='chai'].served .show-cast, [data-dish='chai'].served .show-set { animation: none; }
+[data-dish='chai'].served .show-pour { display: block; position: absolute; left: 45%; bottom: 48%; width: 10%; height: var(--fall); background: linear-gradient(90deg, #a97c4f 32%, #e6c79c 46%, #c79a68 56%, #a5784b 70%); animation: chai-pour 1.65s both; }
+@keyframes fill-cup { 0% { transform: scale(0.1); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); } 22% { transform: scale(0.74, 0.7); opacity: 0.75; } 45% { transform: scale(0.8, 0.82); opacity: 0.9; } 100% { transform: none; opacity: 1; } }
+@keyframes chai-pour {
+  0% { clip-path: polygon(33% 0%, 30% 0%, 41% 0%, 33% 0%, 42% 0%, 36% 0%, 38% 0%, 62% 0%, 56% 0%, 70% 0%, 55% 0%, 73% 0%, 56% 0%, 67% 0%); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  20%, 50% { clip-path: polygon(33% 0%, 30% 17%, 41% 33%, 33% 50%, 42% 67%, 36% 83%, 38% 100%, 62% 100%, 56% 83%, 70% 67%, 55% 50%, 73% 33%, 56% 17%, 67% 0%); }
+  35%, 64% { clip-path: polygon(33% 0%, 45% 17%, 26% 33%, 46% 50%, 30% 67%, 42% 83%, 38% 100%, 62% 100%, 62% 83%, 58% 67%, 68% 50%, 58% 33%, 71% 17%, 67% 0%); }
+  76% { clip-path: polygon(33% 0%, 30% 17%, 41% 33%, 33% 50%, 42% 67%, 36% 83%, 38% 100%, 62% 100%, 56% 83%, 70% 67%, 55% 50%, 73% 33%, 56% 17%, 67% 0%); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  100% { clip-path: polygon(33% 100%, 30% 100%, 41% 100%, 33% 100%, 42% 100%, 36% 100%, 38% 100%, 62% 100%, 56% 100%, 70% 100%, 55% 100%, 73% 100%, 56% 100%, 67% 100%); }
+}
+
+/* Drops that jump over the edge as the food lands, and stay on the table: drawn by js/motion.js in these colours */
+.show-bits { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; pointer-events: none; --sauce: #d9772b; --dark: #9c4314; }
+html:not(.still) .served .show-bits { display: block; }
+[data-dish='shahi-daal'] .show-bits { --sauce: #efb42c; --dark: #b9780f; }
+[data-dish='chicken-white-karahi'] .show-bits { --sauce: #f6d9a0; --dark: #d18a35; }
+[data-dish='leg-piece'] .show-bits { --sauce: #d4602a; --dark: #8f2f12; }
+[data-dish='sabzi'] .show-bits { --sauce: #8d9a3a; --dark: #56631c; }
+[data-dish='paratha'] .show-bits { --sauce: #d08a4c; --dark: #96521f; }
+[data-dish='chai'] .show-bits { --sauce: #d3a877; --dark: #a87848; }
+
+/* Once everything has landed it is a still picture, and plates off the screen are not drawn: both keep phones quick */
+html:not(.still) .show-dish.settled :is(.show-set, .show-food, .show-cast) { animation: none; }
+html:not(.still) .show-dish.settled .show-pour { display: none; }
+html:not(.still) .show-dish.away .show-plate { visibility: hidden; }
+/* Older browsers: the same movement, driven by js/motion.js */
+@supports not (animation-timeline: view()) {
+  html:not(.still) .show-dish::before,
+  html:not(.still) .show-dish :is(.show-plate, .show-vessel, .show-text, .show-note),
+  html:not(.still) :is(.show-ring, .show-steam) { animation-play-state: paused; animation-delay: calc(var(--in, 0) * -1s), calc(var(--out, -1) * -1s); }
+}
+
+@media (max-width: 351px) { .show-on { display: none; } }
+@media (min-height: 740px) and (max-width: 799px) {
+  html:not(.still) .show-stage { --words: 10rem; }
+  html:not(.still) .show-about { display: block; margin-top: 0.2rem; }
+}
+@media (min-width: 600px) and (max-width: 799px) and (min-height: 740px) { html:not(.still) .show-stage { --words: 13rem; } }
+
+/* Wide screens and phones held sideways: dish on the left, words on the right */
+@media (min-width: 800px), (orientation: landscape) and (max-height: 480px) {
+  html:not(.still) .show-stage { --size: min(38vw, 62vh); --gap: clamp(2rem, 7vw, 7rem); --side: 38vw; --low: 1.5rem; --mid-x: calc(50% - (var(--gap) + var(--side)) / 2); --mid-y: calc(50% + var(--low)); --fall: calc(50vh + var(--size) * 0.6); --from: calc(50vw + (var(--gap) + var(--side)) / 2 + var(--size) * 0.55); --away: calc(50vw - (var(--gap) + var(--side)) / 2 + var(--size) * 0.55); }
+  html:not(.still) .show-dish { flex-direction: row; justify-content: center; gap: var(--gap); padding: calc(var(--low) * 2) 0 0; }
+  html:not(.still) .show-text { width: var(--side); margin-bottom: 5rem; justify-items: start; text-align: start; }
+  html:not(.still) .show-ur { font-size: clamp(1.5rem, 4.6vw, 4rem); }
+  html:not(.still) .show-name { font-size: clamp(1.375rem, 3.4vw, 3rem); }
+  html:not(.still) .show-price { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+  html:not(.still) .show .show-actions { inset: calc(50% + var(--low) + 7rem) auto auto calc(50% + (var(--size) + var(--gap) - var(--side)) / 2); }
+}
+@media (min-width: 800px) {
+  html:not(.still) .show-stage { --bar-space: 0px; }
+  html:not(.still) .show-about { display: block; margin-top: 0.4rem; font-size: 1.125rem; }
+  html:not(.still) .show-note { bottom: 1rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  html:not(.still) .show-stage { --size: min(36vw, 52vh); --low: calc(1.25rem - var(--bar-space) / 2); }
+  html:not(.still) .show-stage h2 { inset-block-start: 0.75rem; font-size: 1.375rem; }
+  html:not(.still) .show-dish { padding-block: 2.5rem var(--bar-space); }
+  html:not(.still) .show-text { margin-bottom: 4rem; }
+  html:not(.still) .show-ur { font-size: 1.625rem; line-height: 1.8; }
+  html:not(.still) .show-name { font-size: 1.25rem; white-space: nowrap; }
+  html:not(.still) .show-about { display: none; }
+  html:not(.still) .show .show-actions { top: calc(50% + var(--low) + 2.125rem); }
+  html:not(.still) .show-actions .btn { min-height: 2.75rem; }
+  html:not(.still) .show-note { bottom: calc(var(--bar-space) + 0.5rem); }
+}
+
+/* ---------- Live from our grill (home) ----------
+   All sizes come from --u, one unit of the drawing: the pictures are 760 units high and 980 wide together. */
+.grill { position: relative; background: #140a0a; color: #fff; --focus: var(--amber); }
+.grill .ur, .grill-list p { color: var(--amber); }
+.grill-stage { --u: min(100vw / 1000, 0.62px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.5rem 0; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #4a1608, #1a0b0a 62%, #0e0707); }
+.grill h2 { padding-inline: 0.5rem; font-size: clamp(1.25rem, 6.9vw, 2.25rem); text-align: center; }
+.grill-bed { position: relative; height: calc(var(--u) * 760); overflow: hidden; }
+/* The iron box: coals in the middle, a rail above and the blue front below */
+.grill-coals { position: absolute; inset: calc(var(--u) * 60) 0 calc(var(--u) * 90); background: #17100f center / calc(var(--u) * 940) auto repeat; border: solid #3a3a40; border-width: calc(var(--u) * 26) 0 calc(var(--u) * 20); box-shadow: 0 calc(var(--u) * 70) 0 #17579a, 0 calc(var(--u) * 76) 0 var(--amber); }
+.near .grill-coals { background-image: url('../images/grill/coals.webp'); }
+.grill-coals i { position: absolute; inset: 0; background: center / calc(var(--u) * 940) auto repeat; }
+.near .grill-coals i { background-image: url('../images/grill/embers.webp'); }
+.grill-coals::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, rgb(255 120 30 / 0.4), transparent 70%); box-shadow: inset 0 14px 22px rgb(0 0 0 / 0.75), inset 0 -8px 16px rgb(0 0 0 / 0.6); }
+.grill-row { position: relative; display: flex; justify-content: center; width: fit-content; margin-inline: auto; }
+.grill-item { position: relative; flex: none; width: calc(var(--u) * var(--w)); }
+.grill-item img { display: block; width: 100%; height: auto; }
+.grill-sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.grill-list { display: flex; justify-content: center; }
+/* A little more even than the pictures above, so the narrow kabab still has room for its name */
+.grill-list li { flex: none; width: calc(var(--u) * (var(--w) * 0.766 + 77)); padding-inline: 0.125rem; text-align: center; }
+.grill-list h3 { font-size: clamp(0.9375rem, 4.1vw, 1.25rem); line-height: 1.2; text-wrap: balance; }
+.grill-list p { margin-top: 0.2rem; font-size: clamp(1.0625rem, 5vw, 1.5rem); font-weight: 900; line-height: 1.3; white-space: nowrap; }
+.grill-smoke { display: none; }
+
+html:not(.still) .grill { height: calc(100vh + var(--n, 3) * 34vh); height: calc(100svh + var(--n, 3) * 34svh); }
+html:not(.still) .grill-coals i { opacity: 0.5; transition: opacity 0.35s 0.45s; will-change: opacity; }
+html.still .grill-coals i { opacity: 1 !important; }
+html:not(.still) .grill-stage { --bar-space: calc(var(--bar) + env(safe-area-inset-bottom)); --tall: 100vh; --u: min(100vw / 1000, (var(--tall) - var(--bar-space) - 20rem) / 760, 0.8px); position: sticky; top: 0; height: var(--tall); align-content: center; padding: 1rem 0 calc(var(--bar-space) + 4.25rem); }
+@supports (height: 100svh) { html:not(.still) .grill-stage { --tall: 100svh; } }
+/* Waiting: just off the side. Laid: slides across, is lowered onto the coals and settles */
+html:not(.still) .grill-item img { transform: translateX(105vw) rotate(9deg) scale(1.16); transition: transform 0.35s ease-in; }
+html:not(.still) .grill-item.laid img { transform: none; transition: none; animation: lay 0.72s both; }
+@keyframes lay {
+  0% { transform: translateX(105vw) rotate(9deg) scale(1.16); animation-timing-function: cubic-bezier(0.15, 0.75, 0.35, 1); }
+  62% { transform: translateX(0) rotate(-1.5deg) scale(1.12); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  78% { transform: scale(0.985); animation-timing-function: ease-out; }
+  90% { transform: scale(1.012); }
+  100% { transform: none; }
+}
+html:not(.still) .grill-list li { opacity: 0; transform: translateY(14px); transition: opacity 0.3s, transform 0.3s; }
+html:not(.still) .grill-list li.laid { opacity: 1; transform: none; transition-delay: 0.35s; }
+html:not(.still) .grill-coals::after { animation: glow 2.6s ease-in-out infinite alternate; }
+@keyframes glow { 0% { opacity: 0.45; } 35% { opacity: 0.8; } 60% { opacity: 0.6; } 100% { opacity: 1; } }
+html:not(.still) .laid .grill-smoke { display: block; position: absolute; left: 50%; top: 8%; width: calc(var(--u) * 260); height: 45%; margin-left: calc(var(--u) * -130); pointer-events: none; }
+.grill-smoke i { position: absolute; left: 5%; bottom: 0; width: 55%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgb(235 230 225 / 0.5), rgb(235 230 225 / 0.17) 55%, transparent); opacity: 0; animation: puff 3.6s 0.45s linear infinite; }
+.grill-smoke i + i { left: 40%; animation-delay: 2.1s; }
+.grill:not(.on) .grill-smoke i, html:not(.still) .grill:not(.on) .grill-coals::after { animation-play-state: paused; }
+@media (min-width: 800px) {
+  html:not(.still) .grill-stage { --bar-space: 0px; }
+}
+@media (max-height: 600px) {
+  html:not(.still) .grill-stage { gap: 0.75rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  html:not(.still) .grill-stage { --u: min(52vw / 1000, (var(--tall) - var(--bar-space) - 1rem) / 760); grid-template: auto auto auto / 52vw minmax(0, 1fr); gap: 0.6rem 1rem; padding: 0.5rem 0.5rem calc(var(--bar-space) + 0.5rem) 0; }
+  html:not(.still) .grill-bed { grid-row: 1 / 4; grid-column: 1; align-self: center; }
+  html:not(.still) .grill h2 { grid-column: 2; font-size: 1.375rem; padding: 0; }
+  html:not(.still) .grill :is(.grill-list, .grill-actions) { grid-column: 2; align-self: start; }
+  html:not(.still) .grill-list li { width: 33%; min-width: 0; }
+  html:not(.still) .grill-list h3 { font-size: 0.9375rem; }
+  html:not(.still) .grill-list p { font-size: 1.125rem; }
+}
+
+/* ---------- Deals that put themselves together (home) ----------
+   .wait: nothing on the table yet. .built: each item lands as its line appears, then the price is stamped. */
+html:not(.still) .deal.wait :is(.deal-pieces img, .deal-items li, .deal-price) { opacity: 0; }
+html:not(.still) .deal.built .deal-pieces img { animation: deal-land 0.5s calc(var(--s) * 0.26s) both; }
+html:not(.still) .deal.built .deal-items li { animation: deal-line 0.3s calc(var(--s) * 0.26s + 0.24s) ease-out both; }
+html:not(.still) .deal.built .deal-price { animation: deal-stamp 0.42s calc(var(--last) * 0.26s + 0.3s) both; }
+html:not(.still) .deal.built .deal-price::after { content: ''; position: absolute; inset: -3px; border: 3px solid var(--amber); border-radius: inherit; opacity: 0; animation: deal-ring 0.5s calc(var(--last) * 0.26s + 0.54s) ease-out; }
+@keyframes deal-land {
+  0% { transform: translateY(-70cqh) rotate(-5deg); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  18% { opacity: 1; }
+  58% { transform: none; animation-timing-function: ease-out; }
+  70% { transform: translateY(-3cqh) scale(1.02, 0.98); animation-timing-function: ease-in; }
+  84%, 100% { transform: none; opacity: 1; }
+}
+@keyframes deal-line { from { transform: translateX(-14px); opacity: 0; } }
+@keyframes deal-stamp {
+  0% { transform: scale(2.6) rotate(-12deg); opacity: 0; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
+  58% { transform: scale(0.93); opacity: 1; animation-timing-function: ease-out; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes deal-ring { from { opacity: 0.9; } to { transform: scale(1.35, 1.7); opacity: 0; } }
+
+/* ---------- The truck's journey (Rooms page) ----------
+   --u is one unit of the drawing, which is 360 units high. Without movement: one still picture and the cards. */
+.journey { --h: clamp(220px, 44vw, 380px); position: relative; }
+.journey-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.75rem; background: #101c56; color: #fff; }
+.journey h2 { padding-inline: 0.5rem; font-size: clamp(1.125rem, 6.1vw, 2.25rem); text-align: center; }
+.journey .ur { color: var(--amber); }
+.journey-cards { padding-block: 2rem; }
+.journey-stops { display: none; }
+.journey-view { --u: calc(var(--h) / 360); height: var(--h); border-block: 3px solid var(--amber); box-sizing: content-box; background: linear-gradient(#58b7e6, #d6f0f5 60%); }
+.journey-view > * { position: absolute; }
+.j-layer { left: 50%; top: 0; height: 100%; width: auto; margin-left: calc(var(--u) * -1122); will-change: transform; }
+.j-world { aspect-ratio: 4400 / 360; }
+.j-front { aspect-ratio: 4400 / 360; }
+.j-far { aspect-ratio: 2600 / 360; }
+.j-truck { left: calc(50% - var(--u) * 222); top: calc(var(--u) * 203); width: calc(var(--u) * 205); will-change: transform; }
+.j-truck svg { display: block; width: 100%; overflow: visible; }
+.j-truck .wheel { transform-origin: center; }
+.j-truck.moving .body { animation: rumble 0.28s ease-in-out infinite; }
+.j-sun { left: 74%; top: 9%; width: calc(var(--u) * 40); aspect-ratio: 1; border-radius: 50%; background: #ffd84d; box-shadow: 0 0 0 calc(var(--u) * 7) rgb(255 216 77 / 0.35); }
+.j-night { inset: 0; opacity: 0; background: radial-gradient(circle at 78% 14%, #fff4cf calc(var(--u) * 15), transparent calc(var(--u) * 16)), linear-gradient(#0a1440, #2b2f7c 60%, #6d3f7c); }
+.j-night i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.j-tint { inset: 0; opacity: 0; background: radial-gradient(circle at 78% 14%, #fff4cf calc(var(--u) * 15), transparent calc(var(--u) * 16)), #0a1040; }
+.j-beam { opacity: 0; }
+html.still .j-world, html.still .j-front { transform: translateX(calc(var(--u) * -620)) !important; }
+html.still .j-far { transform: translateX(calc(var(--u) * -217)) !important; }
+html.still .j-truck { transform: none !important; }
+html.still :is(.j-night, .j-tint, .j-beam) { opacity: 0 !important; }
+
+/* What happens at each stop */
+.j-sign, .j-wave, .j-breath, .j-curtain { transform-box: fill-box; }
+.j-sign { transform-origin: bottom; }
+.here .j-sign { animation: j-sign 0.7s ease-out; }
+.j-wave { transform-origin: 100% 100%; animation: j-wave 0.9s ease-in-out infinite; }
+.j-hose { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.5s; }
+.here .j-hose { stroke-dashoffset: 0; }
+.j-water, .j-tap { opacity: 0; transition: opacity 0.3s; animation: j-water 0.45s linear infinite; }
+.here :is(.j-water, .j-tap) { opacity: 1; }
+.j-curtain { transform-origin: left; animation: j-curtain 3s ease-in-out infinite; }
+.j-breath { transform-origin: bottom; animation: j-breath 3.2s ease-in-out infinite; }
+.j-zzz text { opacity: 0; animation: j-zzz 3.2s ease-out infinite; }
+.j-zzz text:nth-child(2) { animation-delay: 0.5s; }
+.j-zzz text:nth-child(3) { animation-delay: 1s; }
+@keyframes j-sign { 0% { transform: scale(0.6); } 55% { transform: scale(1.18); } 100% { transform: none; } }
+@keyframes j-wave { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(20deg); } }
+@keyframes j-water { to { stroke-dashoffset: -15; } }
+@keyframes j-curtain { 50% { transform: scaleX(0.95); } }
+@keyframes j-breath { 50% { transform: scaleY(1.12); } }
+@keyframes j-zzz { 0% { transform: translateY(8px); opacity: 0; } 30%, 65% { opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+
+/* With movement the picture stays in place while the page scrolls, and each stop has its own words */
+html:not(.still) .journey.ready { height: calc(100vh + (var(--n) - 0.4) * 46vh); height: calc(100svh + (var(--n) - 0.4) * 46svh); }
+html:not(.still) .journey.ready .journey-stage { --bar-space: calc(var(--bar) + env(safe-area-inset-bottom)); --tall: 100vh; --h: min(var(--tall) * 0.43, 80vw); position: sticky; top: 0; height: var(--tall); align-content: center; padding: 0.75rem 0 calc(var(--bar-space) + 4.25rem); overflow: hidden; }
+@supports (height: 100svh) { html:not(.still) .journey.ready .journey-stage { --tall: 100svh; } }
+html:not(.still) .journey.ready .journey-stops { display: grid; padding-inline: 1rem; }
+html:not(.still) .ready :is(.in-journey, .all-in-journey) { display: none; }
+.journey-stops li { grid-area: 1 / 1; display: flex; gap: 0.9rem; justify-self: center; width: min(100%, 34rem); opacity: 0; transform: translateX(24px); transition: opacity 0.2s, transform 0.3s; }
+.journey-stops li.now { opacity: 1; transform: none; transition-delay: 0.12s; }
+.journey-stops .icon { flex: none; box-sizing: content-box; width: 1.75rem; height: 1.75rem; padding: 0.7rem; background: var(--amber); color: #101c56; border-radius: 18px 5px 18px 5px; }
+.journey-stops h3 { font-size: 1.5rem; line-height: 1.2; }
+.journey-stops p { margin-top: 0.25rem; font-size: 1.125rem; line-height: 1.4; }
+.journey-stops .status-ask { color: var(--amber); }
+@media (max-height: 600px) {
+  html:not(.still) .journey.ready .journey-stage { --h: min(var(--tall) * 0.37, 80vw); gap: 0.6rem; }
+}
+@media (min-width: 800px) {
+  html:not(.still) .journey.ready .journey-stage { --bar-space: 0px; --h: calc(var(--tall) * 0.52); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  html:not(.still) .journey.ready .journey-stage { --h: calc(var(--tall) - var(--bar-space) - 1.5rem); grid-template: auto 1fr / 60vw minmax(0, 1fr); gap: 0.75rem 1rem; padding: 0.5rem 0.75rem calc(var(--bar-space) + 0.5rem) 0; }
+  html:not(.still) .journey.ready .journey-view { grid-row: 1 / 3; align-self: center; }
+  html:not(.still) .journey.ready h2 { padding: 0; font-size: 1.25rem; text-align: left; }
+  html:not(.still) .journey.ready .journey-stops { padding: 0; align-content: start; }
+  .journey-stops li { flex-direction: column; gap: 0.4rem; }
+  .journey-stops .icon { padding: 0.45rem; width: 1.4rem; height: 1.4rem; }
+  .journey-stops h3 { font-size: 1.25rem; }
+  .journey-stops p { font-size: 1rem; }
+}
+
+/* ---------- Cards and photos that move with the scroll ---------- */
+@supports (animation-timeline: view()) {
+  html:not(.still) .section-sand { overflow-x: clip; }
+  html:not(.still) .dishes[data-featured] .dish { --side: -56px; animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  html:not(.still) .dishes[data-featured] .dish:nth-child(even) { --side: 56px; }
+  html:not(.still) .dishes[data-featured] .dish-photo { overflow: hidden; }
+  html:not(.still) .dishes[data-featured] .dish-photo img { animation: photo-in linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  html:not(.still) .leaves li { animation: tile-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  html:not(.still) :is(.families > img, .park-main) { animation: open-up linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+}
+@keyframes card-in { from { transform: translateX(var(--side)) rotate(calc(var(--side) / 14px * 1deg)) scale(0.9); opacity: 0; } }
+@keyframes photo-in { from { transform: scale(1.35); } }
+@keyframes tile-in { from { transform: scale(0.7); opacity: 0; } }
+@keyframes open-up { from { clip-path: inset(18% 14% round 40px); } to { clip-path: inset(0 round 0); } }
+
+/* ---------- Every page ---------- */
+
+/* A small truck on the painted border */
+.truck-border { position: relative; }
+.mini-road { position: absolute; inset: auto 0 100%; height: 40px; overflow: hidden; pointer-events: none; }
+.mini-road img { position: absolute; bottom: 0; left: 0; width: 64px; animation: mini 17s linear infinite; }
+@keyframes mini { 0% { transform: translateX(-80px); } 75%, 100% { transform: translateX(calc(100vw + 20px)); } }
+
+/* Parts of the page rise gently into place. js/motion.js adds and removes these. */
+.rise { opacity: 0; transform: translateY(26px); }
+.rise.in { opacity: 1; transform: none; transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .sign { animation: sign-in 0.9s ease-out; }
+  html:not(.still) .hero .btn-amber .icon { animation: ring 1.1s ease-in-out 1.6s 3; }
+  html:not(.still) .facility-strip .board-row:hover .icon { animation: hop 0.5s ease-out; }
+}
+@keyframes sign-in { from { opacity: 0; transform: scale(0.94); } }
+@keyframes ring { 0%, 60%, 100% { transform: none; } 10%, 30%, 50% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
+@keyframes hop { 40% { transform: translateY(-6px) rotate(-5deg); } }
+
+@media (max-width: 639px) {
+  /* Outside a phone's view of the scene, so not worth drawing */
+  .road .far { display: none; }
+  .ur { margin-inline-start: 0.35em; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .road { --h: max(200px, 15vw); }
+}
+@media print { .scene, .mini-road, .show, .grill { display: none; } .rise { opacity: 1; transform: none; } }
+
+.page-head .wrap { padding-bottom: 3.25rem; }
